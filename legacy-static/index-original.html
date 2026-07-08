@@ -1,0 +1,758 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daremit — Reliable, Secure, Cross-border Payments</title>
+  <meta name="description" content="With Daremit, cross-border transfers are made easy. Send and receive money from one secure wallet. Instant delivery, bank-grade security, 0.5% flat fee." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#eef8ff',
+              100: '#d6eeff',
+              200: '#b0e0ff',
+              300: '#7accff',
+              400: '#33adff',
+              500: '#0d9bff',
+              600: '#0092ff',
+              700: '#0075d4',
+              800: '#015ca8',
+              900: '#084d86',
+              950: '#0a3056',
+            },
+            accent: {
+              200: '#ffe0bf',
+              300: '#ffc98c',
+              400: '#ffb15e',
+              500: '#ff9e3a',
+              600: '#f5841a',
+            },
+            ink: '#0b1031',
+          },
+          boxShadow: {
+            'glow': '0 20px 60px -15px rgba(31,64,245,0.35)',
+            'card': '0 10px 40px -12px rgba(11,16,49,0.18)',
+          },
+          keyframes: {
+            float: {
+              '0%,100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '100%': { backgroundPosition: '200% 50%' },
+            },
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            shimmer: 'shimmer 6s linear infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-feature-settings: "cv11", "ss01"; }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(31,64,245,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31,64,245,0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #0092ff, #33adff, #ff9e3a, #0092ff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .marquee { animation: marquee 28s linear infinite; }
+    .partners-marquee { animation: marquee 35s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-ink antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- Announcement bar -->
+  <div class="bg-ink text-white text-sm">
+    <div class="mx-auto max-w-7xl px-5 py-2.5 flex items-center justify-center gap-2 text-center">
+      <span class="inline-flex h-1.5 w-1.5 rounded-full bg-accent-400 animate-pulse"></span>
+      <span class="text-white/80">New: send to <strong class="text-white font-semibold">20+ countries</strong> with a flat <strong class="text-white font-semibold">0.5%</strong> fee.</span>
+      <a href="#" class="hidden sm:inline text-accent-400 font-semibold hover:text-accent-500 transition">Learn more &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header id="nav" class="sticky top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-xl border-b border-transparent">
+    <nav class="mx-auto max-w-7xl px-5 h-[72px] flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/daremit-logo.png" alt="DAREMIT" class="h-9 w-auto" loading="eager"/>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-1 text-[15px] font-medium text-ink/70">
+        <a href="#" class="px-3.5 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Personal</a>
+        <a href="#" class="px-3.5 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Business</a>
+        <a href="#features" class="px-3.5 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Features</a>
+        <a href="#coverage" class="px-3.5 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Coverage</a>
+        <a href="#faq" class="px-3.5 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">FAQs</a>
+        <a href="#" class="px-3.5 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="#" class="hidden sm:inline-flex px-4 py-2.5 text-[15px] font-semibold text-ink/80 hover:text-brand-700 transition">Login</a>
+        <a href="#cta" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-[15px] font-semibold shadow-glow hover:bg-brand-700 transition-all hover:-translate-y-0.5">
+          Get started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="menuBtn" class="lg:hidden grid place-items-center h-10 w-10 rounded-lg hover:bg-brand-50 transition" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-brand-50 bg-white px-5 py-4">
+      <div class="flex flex-col gap-1 text-[15px] font-medium">
+        <a href="#" class="px-3 py-2.5 rounded-lg hover:bg-brand-50">Personal</a>
+        <a href="#" class="px-3 py-2.5 rounded-lg hover:bg-brand-50">Business</a>
+        <a href="#features" class="px-3 py-2.5 rounded-lg hover:bg-brand-50">Features</a>
+        <a href="#coverage" class="px-3 py-2.5 rounded-lg hover:bg-brand-50">Coverage</a>
+        <a href="#faq" class="px-3 py-2.5 rounded-lg hover:bg-brand-50">FAQs</a>
+        <a href="#" class="px-3 py-2.5 rounded-lg hover:bg-brand-50">Contact</a>
+        <a href="#" class="mt-2 px-3 py-2.5 rounded-lg text-center font-semibold border border-brand-100">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 h-[480px] w-[820px] rounded-full bg-brand-200/40 blur-[120px] pointer-events-none"></div>
+
+      <div class="relative mx-auto max-w-7xl px-5 pt-16 pb-12 lg:pt-24 lg:pb-20 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <!-- copy -->
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/70 backdrop-blur px-3.5 py-1.5 text-sm font-medium text-brand-700 shadow-sm">
+            <span class="inline-flex h-2 w-2 rounded-full bg-accent-500"></span>
+            Trusted by 8,000+ senders worldwide
+          </div>
+
+          <h1 class="mt-6 text-[42px] leading-[1.05] sm:text-6xl font-extrabold tracking-tight text-ink">
+            Reliable, secure
+            <span class="block gradient-text animate-shimmer">cross-border payments</span>
+          </h1>
+
+          <p class="mt-6 text-lg text-ink/60 max-w-xl leading-relaxed">
+            With Daremit, cross-border transfers are made easy. Send and receive money across 20+ countries from one secure wallet — instant delivery, a flat 0.5% fee, and bank-grade security.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#cta" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-brand-600 text-white font-semibold shadow-glow hover:bg-brand-700 transition-all hover:-translate-y-0.5">
+              Start your transfer
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <div class="flex gap-3">
+              <a href="#" class="inline-flex items-center gap-2 px-5 py-4 rounded-2xl border border-ink/10 bg-white font-semibold hover:border-brand-200 hover:bg-brand-50/50 transition">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 1.5c.1 1-.3 2-1 2.8-.7.8-1.8 1.4-2.8 1.3-.1-1 .4-2 1-2.7.7-.8 1.9-1.4 2.8-1.4zM19 17.4c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-2.9C-.5 16.4-.8 11 1.4 8.3c1-1.3 2.6-2.1 4.1-2.1 1.5 0 2.5.9 3.8.9 1.2 0 2-.9 3.8-.9 1.3 0 2.7.7 3.7 1.9-3.3 1.8-2.7 6.5.4 7.7z"/></svg>
+                App Store
+              </a>
+              <a href="#" class="inline-flex items-center gap-2 px-5 py-4 rounded-2xl border border-ink/10 bg-white font-semibold hover:border-brand-200 hover:bg-brand-50/50 transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 2.5v19l11-9.5L3 2.5z" fill="#ff9e3a"/><path d="M14 12L3 21.5c.4.3 1 .3 1.7-.1L17 14.2 14 12z" fill="#0092ff"/><path d="M14 12l3-2.2L4.7 2.6C4 2.2 3.4 2.2 3 2.5L14 12z" fill="#33adff"/><path d="M17 9.8L20.6 12c.9.5.9 1.5 0 2L17 14.2 14 12l3-2.2z" fill="#0075d4"/></svg>
+                Google Play
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-9 flex items-center gap-5 text-sm text-ink/50">
+            <div class="flex -space-x-2.5">
+              <span class="h-8 w-8 rounded-full ring-2 ring-white bg-gradient-to-br from-brand-400 to-brand-600"></span>
+              <span class="h-8 w-8 rounded-full ring-2 ring-white bg-gradient-to-br from-accent-400 to-accent-600"></span>
+              <span class="h-8 w-8 rounded-full ring-2 ring-white bg-gradient-to-br from-brand-600 to-brand-900"></span>
+              <span class="h-8 w-8 rounded-full ring-2 ring-white bg-gradient-to-br from-accent-500 to-brand-500"></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="flex text-amber-400">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+              </div>
+              <span><strong class="text-ink">4.9/5</strong> from real senders</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- visual: send-money card -->
+        <div class="reveal relative" style="transition-delay:.15s">
+          <div class="absolute -inset-6 bg-gradient-to-tr from-brand-200/50 via-accent-200/30 to-transparent blur-2xl rounded-[40px]"></div>
+          <div class="relative animate-float">
+            <div class="rounded-[28px] bg-white shadow-card border border-ink/[0.06] p-6 max-w-md mx-auto">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-ink/50">You send</span>
+                <span class="text-xs font-medium text-accent-600 bg-accent-500/10 px-2.5 py-1 rounded-full">0.5% fee</span>
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <input value="1,000.00" class="text-3xl font-extrabold bg-transparent w-40 outline-none" />
+                <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-50 font-semibold text-sm">
+                  <span class="text-base">🇨🇦</span> CAD
+                </span>
+              </div>
+
+              <div class="my-4 relative">
+                <div class="h-px bg-ink/10"></div>
+                <span class="absolute left-1/2 -translate-x-1/2 -top-3.5 grid place-items-center h-7 w-7 rounded-full bg-white border border-ink/10 text-brand-600">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 4v13m0 0l-3-3m3 3l3-3M17 20V7m0 0l3 3m-3-3l-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-ink/50">They receive</span>
+                <span class="text-xs text-ink/40">in seconds</span>
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <span class="text-3xl font-extrabold text-brand-700">1,180,500</span>
+                <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-50 font-semibold text-sm">
+                  <span class="text-base">🇳🇬</span> NGN
+                </span>
+              </div>
+
+              <button class="mt-6 w-full py-3.5 rounded-2xl bg-brand-600 text-white font-semibold shadow-glow hover:bg-brand-700 transition flex items-center justify-center gap-2">
+                Send money
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <!-- floating chips -->
+            <div class="absolute -left-4 sm:-left-8 top-10 bg-white rounded-2xl shadow-card border border-ink/[0.06] px-4 py-3 flex items-center gap-2.5">
+              <span class="grid place-items-center h-9 w-9 rounded-full bg-accent-500/10 text-accent-600">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="text-sm font-semibold leading-tight">Delivered</p>
+                <p class="text-xs text-ink/50">to Kinshasa · 4s</p>
+              </div>
+            </div>
+            <div class="absolute -right-3 sm:-right-6 bottom-8 bg-white rounded-2xl shadow-card border border-ink/[0.06] px-4 py-3 flex items-center gap-2.5">
+              <span class="grid place-items-center h-9 w-9 rounded-full bg-brand-600/10 text-brand-600">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v5c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V6l8-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="text-sm font-semibold leading-tight">Bank-grade</p>
+                <p class="text-xs text-ink/50">256-bit secured</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="relative mx-auto max-w-7xl px-5 pb-16">
+        <div class="reveal rounded-3xl border border-ink/[0.06] bg-ink text-white shadow-card overflow-hidden">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10">
+            <div class="p-7 text-center">
+              <p class="text-3xl sm:text-4xl font-extrabold">8,000<span class="text-accent-400">+</span></p>
+              <p class="mt-1 text-sm text-white/55">Active senders</p>
+            </div>
+            <div class="p-7 text-center">
+              <p class="text-3xl sm:text-4xl font-extrabold">$70<span class="text-accent-400">M</span></p>
+              <p class="mt-1 text-sm text-white/55">Paid to beneficiaries</p>
+            </div>
+            <div class="p-7 text-center">
+              <p class="text-3xl sm:text-4xl font-extrabold">20<span class="text-accent-400">+</span></p>
+              <p class="mt-1 text-sm text-white/55">Countries served</p>
+            </div>
+            <div class="p-7 text-center">
+              <p class="text-3xl sm:text-4xl font-extrabold">99.9<span class="text-accent-400">%</span></p>
+              <p class="mt-1 text-sm text-white/55">Uptime guarantee</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGO / payment methods marquee -->
+    <section class="border-y border-ink/[0.06] bg-brand-50/40">
+      <div class="mx-auto max-w-7xl px-5 py-8">
+        <p class="text-center text-sm font-medium text-ink/40">One wallet. Every way to pay and get paid.</p>
+        <div class="mt-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+          <div class="flex w-max marquee gap-12 text-ink/45 font-semibold">
+            <!-- duplicated for seamless loop -->
+            <span class="flex items-center gap-2 whitespace-nowrap">🏦 Bank transfers</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">📱 Mobile money</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">💳 Card &amp; wallets</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">📍 Agent pickup</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">🇳🇬 Naira</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">🇰🇪 M-Pesa</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">🇬🇭 Cedi</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">🏦 Bank transfers</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">📱 Mobile money</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">💳 Card &amp; wallets</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">📍 Agent pickup</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">🇳🇬 Naira</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">🇰🇪 M-Pesa</span>
+            <span class="flex items-center gap-2 whitespace-nowrap">🇬🇭 Cedi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- TRUSTED PARTNERS -->
+    <section class="border-y border-ink/[0.06] bg-white">
+      <div class="mx-auto max-w-7xl px-5 pt-10 pb-2">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-ink/35">Trusted partners &amp; integrations</p>
+      </div>
+      <div class="overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
+        <div class="flex w-max items-center gap-16 partners-marquee">
+          <img src="assets/partner5-removebg-preview.png" alt="GIMAC" class="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner3-removebg-preview.png" alt="Cybersource" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner1.png" alt="VIAMERICAS" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner9.png" alt="mitech" class="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner2.png" alt="Centiglobe" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner6.png" alt="COMPLY ADVANTAGE" class="h-8 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner4-removebg-preview.png" alt="Thunes" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner7-removebg-preview.png" alt="onfido" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner8.png" alt="Currencycloud" class="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner5-removebg-preview.png" alt="GIMAC" class="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner3-removebg-preview.png" alt="Cybersource" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner1.png" alt="VIAMERICAS" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner9.png" alt="mitech" class="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner2.png" alt="Centiglobe" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner6.png" alt="COMPLY ADVANTAGE" class="h-8 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner4-removebg-preview.png" alt="Thunes" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner7-removebg-preview.png" alt="onfido" class="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+          <img src="assets/partner8.png" alt="Currencycloud" class="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FEATURES -->
+    <section id="features" class="mx-auto max-w-7xl px-5 py-20 lg:py-28">
+      <div class="reveal max-w-2xl mx-auto text-center">
+        <span class="text-sm font-bold uppercase tracking-wider text-brand-600">Why Daremit</span>
+        <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">Everything you need to move money with confidence</h2>
+        <p class="mt-4 text-lg text-ink/60">From your first transfer to your thousandth, Daremit keeps it fast, transparent, and secure.</p>
+      </div>
+
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- card -->
+        <div class="reveal group rounded-3xl border border-ink/[0.07] bg-white p-7 hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+          <span class="grid place-items-center h-12 w-12 rounded-2xl bg-brand-600 text-white shadow-glow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="mt-5 text-xl font-bold">Instant delivery</h3>
+          <p class="mt-2 text-ink/60">Most transfers land in seconds. Recipients get their money in real time — no waiting days for it to clear.</p>
+        </div>
+
+        <div class="reveal group rounded-3xl border border-ink/[0.07] bg-white p-7 hover:shadow-card hover:-translate-y-1 transition-all duration-300" style="transition-delay:.05s">
+          <span class="grid place-items-center h-12 w-12 rounded-2xl bg-accent-500 text-white shadow-glow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v5c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V6l8-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="mt-5 text-xl font-bold">Bank-grade security</h3>
+          <p class="mt-2 text-ink/60">256-bit encryption, fraud monitoring, and regulated infrastructure protect every transaction, end to end.</p>
+        </div>
+
+        <div class="reveal group rounded-3xl border border-ink/[0.07] bg-white p-7 hover:shadow-card hover:-translate-y-1 transition-all duration-300" style="transition-delay:.1s">
+          <span class="grid place-items-center h-12 w-12 rounded-2xl bg-brand-600 text-white shadow-glow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="mt-5 text-xl font-bold">One flat 0.5% fee</h3>
+          <p class="mt-2 text-ink/60">No hidden markups, no surprise charges. You see the exact rate and fee before you ever hit send.</p>
+        </div>
+
+        <div class="reveal group rounded-3xl border border-ink/[0.07] bg-white p-7 hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+          <span class="grid place-items-center h-12 w-12 rounded-2xl bg-accent-500 text-white shadow-glow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="mt-5 text-xl font-bold">24/7 support</h3>
+          <p class="mt-2 text-ink/60">Real humans, any time zone. Our support team is on hand around the clock whenever you need a hand.</p>
+        </div>
+
+        <div class="reveal group rounded-3xl border border-ink/[0.07] bg-white p-7 hover:shadow-card hover:-translate-y-1 transition-all duration-300" style="transition-delay:.05s">
+          <span class="grid place-items-center h-12 w-12 rounded-2xl bg-brand-600 text-white shadow-glow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 8h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="mt-5 text-xl font-bold">Real-time tracking</h3>
+          <p class="mt-2 text-ink/60">Follow every transfer from sent to received with live status updates and instant notifications.</p>
+        </div>
+
+        <div class="reveal group rounded-3xl border border-ink/[0.07] bg-white p-7 hover:shadow-card hover:-translate-y-1 transition-all duration-300" style="transition-delay:.1s">
+          <span class="grid place-items-center h-12 w-12 rounded-2xl bg-accent-500 text-white shadow-glow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 7h20M2 12h20M2 17h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="7" r="2" fill="#fff"/><circle cx="16" cy="17" r="2" fill="#fff"/></svg>
+          </span>
+          <h3 class="mt-5 text-xl font-bold">Pay any way</h3>
+          <p class="mt-2 text-ink/60">Mobile money, bank transfers, wallets, or agent pickups — choose whatever works best for your recipient.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="relative bg-ink text-white overflow-hidden">
+      <div class="absolute -top-32 right-0 h-[400px] w-[600px] rounded-full bg-brand-600/30 blur-[120px]"></div>
+      <div class="absolute bottom-0 left-0 h-[300px] w-[500px] rounded-full bg-accent-500/20 blur-[120px]"></div>
+
+      <div class="relative mx-auto max-w-7xl px-5 py-20 lg:py-28">
+        <div class="reveal max-w-2xl text-center mx-auto">
+          <span class="text-sm font-bold uppercase tracking-wider text-accent-400">How it works</span>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">Send money in three simple steps</h2>
+          <p class="mt-4 text-lg text-white/55">Simply sign up, select your recipient, and choose your payment method. It's that easy.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <div class="reveal relative rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur p-8">
+            <span class="text-6xl font-black text-white/10">01</span>
+            <h3 class="mt-3 text-xl font-bold">Sign up free</h3>
+            <p class="mt-2 text-white/55">Create your secure Daremit wallet in minutes. Verify once and you're ready to send.</p>
+          </div>
+          <div class="reveal relative rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur p-8" style="transition-delay:.08s">
+            <span class="text-6xl font-black text-white/10">02</span>
+            <h3 class="mt-3 text-xl font-bold">Select your recipient</h3>
+            <p class="mt-2 text-white/55">Add who you're sending to in any of 20+ supported countries. Save them for next time.</p>
+          </div>
+          <div class="reveal relative rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur p-8" style="transition-delay:.16s">
+            <span class="text-6xl font-black text-white/10">03</span>
+            <h3 class="mt-3 text-xl font-bold">Choose how to pay</h3>
+            <p class="mt-2 text-white/55">Pick mobile money, bank, wallet, or agent pickup. Confirm, and it's delivered in seconds.</p>
+          </div>
+        </div>
+
+        <div class="reveal mt-12 text-center">
+          <a href="#cta" class="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-white text-ink font-semibold hover:bg-brand-50 transition-all hover:-translate-y-0.5">
+            Start your transfer now
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVERAGE -->
+                <section id="coverage" class="mx-auto max-w-7xl px-5 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <span class="text-sm font-bold uppercase tracking-wider text-brand-600">Global coverage</span>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">Send across 20+ countries, from one wallet</h2>
+          <p class="mt-4 text-lg text-ink/60">From Vancouver to Lagos, Amsterdam to Nairobi — Daremit connects senders and families across continents with the same speed and transparency.</p>
+
+          <div class="mt-7 grid grid-cols-3 gap-3 max-w-md">
+            <div class="rounded-2xl border border-ink/[0.07] p-4">
+              <p class="text-2xl font-extrabold text-brand-600">20+</p>
+              <p class="text-sm text-ink/50">Countries</p>
+            </div>
+            <div class="rounded-2xl border border-ink/[0.07] p-4">
+              <p class="text-2xl font-extrabold text-brand-600">3</p>
+              <p class="text-sm text-ink/50">Continents</p>
+            </div>
+            <div class="rounded-2xl border border-ink/[0.07] p-4">
+              <p class="text-2xl font-extrabold text-brand-600">0.5%</p>
+              <p class="text-sm text-ink/50">Flat fee</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay:.1s">
+          <div class="relative rounded-3xl bg-gradient-to-br from-brand-600 to-brand-900 p-8 sm:p-10 text-white shadow-glow overflow-hidden">
+            <div class="absolute inset-0 grid-bg opacity-30"></div>
+            <div class="relative">
+              <p class="text-white/70 text-sm font-medium">Live transfer corridors</p>
+              <div class="mt-5 space-y-3">
+                <div class="flex items-center justify-between rounded-2xl bg-white/10 backdrop-blur px-4 py-3.5">
+                  <span class="flex items-center gap-2.5 font-semibold"><img src="https://flagcdn.com/ca.svg" alt="" width="22" height="16" loading="lazy" class="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Canada <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-accent-400 shrink-0"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <img src="https://flagcdn.com/ng.svg" alt="" width="22" height="16" loading="lazy" class="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Nigeria</span>
+                  <span class="text-xs text-accent-400 font-semibold">~4s</span>
+                </div>
+                <div class="flex items-center justify-between rounded-2xl bg-white/10 backdrop-blur px-4 py-3.5">
+                  <span class="flex items-center gap-2.5 font-semibold"><img src="https://flagcdn.com/nl.svg" alt="" width="22" height="16" loading="lazy" class="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Netherlands <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-accent-400 shrink-0"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <img src="https://flagcdn.com/ke.svg" alt="" width="22" height="16" loading="lazy" class="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Kenya</span>
+                  <span class="text-xs text-accent-400 font-semibold">~6s</span>
+                </div>
+                <div class="flex items-center justify-between rounded-2xl bg-white/10 backdrop-blur px-4 py-3.5">
+                  <span class="flex items-center gap-2.5 font-semibold"><img src="https://flagcdn.com/fr.svg" alt="" width="22" height="16" loading="lazy" class="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> France <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-accent-400 shrink-0"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <img src="https://flagcdn.com/gh.svg" alt="" width="22" height="16" loading="lazy" class="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Ghana</span>
+                  <span class="text-xs text-accent-400 font-semibold">~5s</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+                <span class="text-3xl font-extrabold">$70M+</span>
+                <span class="text-sm text-white/60">delivered safely<br/>to beneficiaries</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-brand-50/60 border-y border-ink/[0.06] py-20 lg:py-28">
+      <div class="mx-auto max-w-4xl px-5">
+
+        <div class="reveal text-center">
+          <span class="text-sm font-bold uppercase tracking-wider text-brand-600">Our Coverage</span>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">One wallet, two directions</h2>
+        </div>
+
+        <div class="reveal mt-14" style="transition-delay:.1s">
+
+          <!-- Send from -->
+          <div class="text-center">
+            <p class="text-sm font-medium text-ink/50 mb-5">Send from</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ca.svg" alt="Canada" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Canada</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gb.svg" alt="United Kingdom" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">United Kingdom</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/eu.svg" alt="Europe" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Europe</span></div>
+            </div>
+          </div>
+
+          <!-- Divider arrow -->
+          <div class="flex items-center gap-4 max-w-xs mx-auto mt-8 mb-8">
+            <div class="flex-1 h-px bg-ink/[0.10]"></div>
+            <div class="grid place-items-center h-10 w-10 rounded-full bg-brand-600 shadow-glow shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="flex-1 h-px bg-ink/[0.10]"></div>
+          </div>
+
+          <!-- Send to -->
+          <div class="text-center">
+            <p class="text-sm font-medium text-ink/50 mb-5">Send to</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ng.svg" alt="Nigeria" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Nigeria</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gh.svg" alt="Ghana" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Ghana</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/sn.svg" alt="Senegal" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Senegal</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ke.svg" alt="Kenya" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Kenya</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ug.svg" alt="Uganda" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Uganda</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/tz.svg" alt="Tanzania" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Tanzania</span></div>
+              <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/rw.svg" alt="Rwanda" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Rwanda</span></div>
+              <div id="cov-more" style="display:none" class="flex flex-wrap justify-center gap-3 w-full">
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/bj.svg" alt="Benin" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Benin</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/bf.svg" alt="Burkina Faso" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Burkina Faso</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/cm.svg" alt="Cameroon" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Cameroon</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/td.svg" alt="Chad" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Chad</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ci.svg" alt="Ivory Coast" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Ivory Coast</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gq.svg" alt="Equatorial Guinea" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Equatorial Guinea</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ga.svg" alt="Gabon" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Gabon</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gn.svg" alt="Guinea" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Guinea</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gw.svg" alt="Guinea-Bissau" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Guinea-Bissau</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/cg.svg" alt="Republic of Congo" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Republic of Congo</span></div>
+                <div class="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/tg.svg" alt="Togo" width="24" height="18" loading="lazy" class="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span class="font-semibold text-[15px] text-ink whitespace-nowrap">Togo</span></div>
+              </div>
+              <button id="cov-btn" onclick="document.getElementById('cov-more').style.display='flex';this.style.display='none'" class="inline-flex items-center gap-2 rounded-2xl bg-brand-600 text-white font-semibold text-sm px-5 py-2.5 hover:bg-brand-700 transition shadow-glow">+11 more</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="bg-brand-50/50 border-y border-ink/[0.06]">
+      <div class="mx-auto max-w-7xl px-5 py-20 lg:py-28">
+        <div class="reveal max-w-2xl mx-auto text-center">
+          <span class="text-sm font-bold uppercase tracking-wider text-brand-600">Loved by senders</span>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">Trusted by families across the world</h2>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <figure class="reveal rounded-3xl bg-white border border-ink/[0.07] p-7 shadow-card/50">
+            <div class="flex text-amber-400 mb-4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+            </div>
+            <blockquote class="text-ink/75 leading-relaxed">"I've been using Daremit for over a year now to send money to my family in Kinshasa. The rates are competitive and it arrives almost instantly."</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3">
+              <span class="h-10 w-10 rounded-full bg-gradient-to-br from-brand-400 to-brand-700"></span>
+              <div><p class="font-semibold text-sm">Amani K.</p><p class="text-xs text-ink/50">Sends to DR Congo</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal rounded-3xl bg-white border border-ink/[0.07] p-7 shadow-card/50" style="transition-delay:.08s">
+            <div class="flex text-amber-400 mb-4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+            </div>
+            <blockquote class="text-ink/75 leading-relaxed">"As someone who sends money home monthly, I appreciate how transparent Daremit is with their fees. No surprises, ever."</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3">
+              <span class="h-10 w-10 rounded-full bg-gradient-to-br from-accent-400 to-accent-600"></span>
+              <div><p class="font-semibold text-sm">Chidi O.</p><p class="text-xs text-ink/50">Sends to Nigeria</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal rounded-3xl bg-white border border-ink/[0.07] p-7 shadow-card/50" style="transition-delay:.16s">
+            <div class="flex text-amber-400 mb-4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16.9 5.9 19.4l1.6-6.5-5-4.3L9 8z"/></svg>
+            </div>
+            <blockquote class="text-ink/75 leading-relaxed">"The customer support team at Daremit is exceptional. They walked me through my first transfer and answered every question."</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3">
+              <span class="h-10 w-10 rounded-full bg-gradient-to-br from-brand-600 to-brand-900"></span>
+              <div><p class="font-semibold text-sm">Fatou D.</p><p class="text-xs text-ink/50">Sends to Senegal</p></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-3xl px-5 py-20 lg:py-28">
+      <div class="reveal text-center">
+        <span class="text-sm font-bold uppercase tracking-wider text-brand-600">FAQs</span>
+        <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">Questions, answered</h2>
+      </div>
+
+      <div class="mt-12 space-y-3">
+        <details class="reveal group rounded-2xl border border-ink/[0.08] bg-white p-5 [&[open]]:shadow-card transition">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+            How fast do transfers arrive?
+            <svg class="h-5 w-5 text-brand-600 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-ink/60">Most transfers are delivered in seconds. Delivery time can vary slightly by destination country and payment method, and you can track the status live the whole way.</p>
+        </details>
+        <details class="reveal group rounded-2xl border border-ink/[0.08] bg-white p-5 [&[open]]:shadow-card transition">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+            What does it cost to send money?
+            <svg class="h-5 w-5 text-brand-600 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-ink/60">Daremit charges one flat 0.5% platform fee. You'll always see the exact exchange rate and total fee before confirming a transfer — no hidden markups.</p>
+        </details>
+        <details class="reveal group rounded-2xl border border-ink/[0.08] bg-white p-5 [&[open]]:shadow-card transition">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+            Which countries can I send to?
+            <svg class="h-5 w-5 text-brand-600 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-ink/60">We currently support 20+ countries across West Africa, East Africa, North America, and Europe — including Nigeria, Ghana, Senegal, Kenya, Uganda, Tanzania, Rwanda, Canada, the Netherlands, and France.</p>
+        </details>
+        <details class="reveal group rounded-2xl border border-ink/[0.08] bg-white p-5 [&[open]]:shadow-card transition">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+            How does Daremit keep my money safe?
+            <svg class="h-5 w-5 text-brand-600 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-ink/60">Every transaction is protected with bank-grade 256-bit encryption and continuous fraud monitoring, on regulated payment infrastructure with a 99.9% uptime guarantee.</p>
+        </details>
+        <details class="reveal group rounded-2xl border border-ink/[0.08] bg-white p-5 [&[open]]:shadow-card transition">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+            How do recipients get paid?
+            <svg class="h-5 w-5 text-brand-600 transition group-open:rotate-45" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </summary>
+          <p class="mt-3 text-ink/60">Recipients can receive funds by mobile money, bank transfer, digital wallet, or agent pickup — whichever is most convenient for them.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="mx-auto max-w-7xl px-5 pb-24">
+      <div class="reveal relative overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-700 via-brand-600 to-brand-800 px-7 py-14 sm:px-16 sm:py-20 text-center text-white shadow-glow">
+        <div class="absolute inset-0 grid-bg opacity-25"></div>
+        <div class="absolute -top-20 -right-10 h-72 w-72 rounded-full bg-accent-500/30 blur-3xl"></div>
+        <div class="relative max-w-2xl mx-auto">
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Reliable, secure, cross-border payments</h2>
+          <p class="mt-4 text-lg text-white/70">With Daremit, cross-border transfers are made easy. Send and receive money from one secure wallet — start in minutes.</p>
+          <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="#" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white text-brand-700 font-semibold hover:bg-brand-50 transition-all hover:-translate-y-0.5">
+              Get started free
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/10 backdrop-blur border border-white/20 font-semibold hover:bg-white/20 transition">
+              Download the app
+            </a>
+          </div>
+          <p class="mt-5 text-sm text-white/50">No setup fees · Flat 0.5% · 24/7 support</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-ink/[0.08]">
+    <div class="mx-auto max-w-7xl px-5 py-16">
+      <div class="grid gap-10 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <a href="#" class="flex items-center gap-2.5">
+            <div class="flex flex-col gap-1"><img src="assets/daremit-logo.png" alt="DAREMIT" class="h-9 w-auto" loading="eager"/><span class="text-[11px] font-semibold tracking-[0.14em] text-accent-500">A Closer World</span></div>
+          </a>
+          <p class="mt-4 text-ink/55 max-w-sm">Reliable, secure, cross-border payments. Send and receive money across 20+ countries from one secure wallet.</p>
+          <div class="mt-6 text-sm text-ink/55 space-y-1">
+            <p>410 West Georgia Street, Vancouver, Canada</p>
+            <p><a href="mailto:info@daremit.ca" class="hover:text-brand-600">info@daremit.ca</a> · +1 778 900 7002</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-sm">Company</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-ink/55">
+            <li><a href="#" class="hover:text-brand-600">About</a></li>
+            <li><a href="#" class="hover:text-brand-600">Products</a></li>
+            <li><a href="#" class="hover:text-brand-600">Careers</a></li>
+            <li><a href="#" class="hover:text-brand-600">Blog</a></li>
+            <li><a href="#" class="hover:text-brand-600">Talk to us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-sm">Product</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-ink/55">
+            <li><a href="#" class="hover:text-brand-600">Personal</a></li>
+            <li><a href="#" class="hover:text-brand-600">Business</a></li>
+            <li><a href="#features" class="hover:text-brand-600">Features</a></li>
+            <li><a href="#coverage" class="hover:text-brand-600">Coverage</a></li>
+            <li><a href="#faq" class="hover:text-brand-600">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-sm">Legal</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-ink/55">
+            <li><a href="#" class="hover:text-brand-600">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-brand-600">Terms &amp; Conditions</a></li>
+            <li><a href="#" class="hover:text-brand-600">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-brand-600">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-ink/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink/50">
+        <p>© 2026 Daremit. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-accent-500"></span> All systems operational</span>
+          <select class="bg-transparent border border-ink/15 rounded-lg px-2.5 py-1.5 text-ink/60 focus:outline-none focus:border-brand-400">
+            <option>USD</option><option>EUR</option><option>GBP</option><option>NGN</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Navbar shadow on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      if (window.scrollY > 8) nav.classList.add('shadow-sm','border-ink/[0.06]');
+      else nav.classList.remove('shadow-sm','border-ink/[0.06]');
+    };
+    window.addEventListener('scroll', onScroll); onScroll();
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
