@@ -147,9 +147,8 @@ export function CompanyPage() {
               <span className="h-2 w-2 rounded-full bg-accent-500" />
               About Daremit
             </span>
-            <h1 className="mt-7 max-w-4xl text-[44px] font-extrabold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-              Who We
-              <span className="block gradient-text animate-shimmer">Are</span>
+            <h1 className="mt-7 max-w-4xl whitespace-nowrap text-[44px] font-extrabold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+              Who We <span className="gradient-text animate-shimmer">Are</span>
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/62">
               Discover the story behind Daremit. We are a dedicated team of professionals passionate about simplifying global money transfers and making a difference in financial technology.

@@ -40,9 +40,9 @@ export function SiteFooter() {
               <div>
                 <h4 className="font-semibold text-sm">Legal</h4>
                 <ul className="mt-4 space-y-2.5 text-sm text-white/58">
-                  <li><a href="#" className="hover:text-brand-300">Privacy Policy</a></li>
-                  <li><a href="#" className="hover:text-brand-300">Terms &amp; Conditions</a></li>
-                  <li><a href="#" className="hover:text-brand-300">Cookie Policy</a></li>
+                  <li><a href="https://dadanada.ca/privacy-policy" className="hover:text-brand-300">Privacy Policy</a></li>
+                  <li><a href="https://dadanada.ca/terms-and-conditions" className="hover:text-brand-300">Terms &amp; Conditions</a></li>
+                  <li><a href="https://dadanada.ca/cookie-policy" className="hover:text-brand-300">Cookie Policy</a></li>
                   <li><a href="#" className="hover:text-brand-300">Disclaimer</a></li>
                 </ul>
               </div>

@@ -3,20 +3,71 @@
 import { useState } from "react";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ArrowIcon } from "@/components/icons/ArrowIcon";
+import { AppDownloadSection } from "@/components/AppDownloadSection";
+import { PartnerLogoSlider } from "@/components/PartnerLogoSlider";
+import { PaymentMethodsMarquee } from "@/components/PaymentMethodsMarquee";
 
 const sendCurrencies = [
-  { code: "USD", flag: "🇺🇸" },
-  { code: "CAD", flag: "🇨🇦" },
-  { code: "EUR", flag: "🇪🇺" },
-  { code: "GBP", flag: "🇬🇧" }
+  { code: "USD", flagCode: "us", country: "United States" },
+  { code: "CAD", flagCode: "ca", country: "Canada" },
+  { code: "EUR", flagCode: "eu", country: "European Union" },
+  { code: "GBP", flagCode: "gb", country: "United Kingdom" }
 ];
 
 const receiveCurrencies = [
-  { code: "CDF", flag: "🇨🇩" },
-  { code: "NGN", flag: "🇳🇬" },
-  { code: "KES", flag: "🇰🇪" },
-  { code: "GHS", flag: "🇬🇭" }
+  { code: "CDF", flagCode: "cd", country: "Democratic Republic of the Congo" },
+  { code: "NGN", flagCode: "ng", country: "Nigeria" },
+  { code: "KES", flagCode: "ke", country: "Kenya" },
+  { code: "GHS", flagCode: "gh", country: "Ghana" }
 ];
+
+type CoverageCountry = {
+  name: string;
+  flagCode: string;
+};
+
+const sendFromCountries: CoverageCountry[] = [
+  { name: "Canada", flagCode: "ca" },
+  { name: "United Kingdom", flagCode: "gb" },
+  { name: "Europe", flagCode: "eu" }
+];
+
+const sendToCountries: CoverageCountry[] = [
+  { name: "Nigeria", flagCode: "ng" },
+  { name: "Ghana", flagCode: "gh" },
+  { name: "Senegal", flagCode: "sn" },
+  { name: "Kenya", flagCode: "ke" },
+  { name: "Uganda", flagCode: "ug" },
+  { name: "Tanzania", flagCode: "tz" },
+  { name: "Rwanda", flagCode: "rw" },
+  { name: "Benin", flagCode: "bj" },
+  { name: "Burkina Faso", flagCode: "bf" },
+  { name: "Cameroon", flagCode: "cm" },
+  { name: "Chad", flagCode: "td" },
+  { name: "Ivory Coast", flagCode: "ci" },
+  { name: "Equatorial Guinea", flagCode: "gq" },
+  { name: "Gabon", flagCode: "ga" },
+  { name: "Guinea", flagCode: "gn" },
+  { name: "Guinea-Bissau", flagCode: "gw" },
+  { name: "Republic of Congo", flagCode: "cg" },
+  { name: "Togo", flagCode: "tg" }
+];
+
+function CountryChip({ country }: { country: CoverageCountry }) {
+  return (
+    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm transition hover:border-brand-200 hover:shadow-card">
+      <img
+        src={`https://flagcdn.com/${country.flagCode}.svg`}
+        alt=""
+        width="24"
+        height="18"
+        loading="lazy"
+        className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"
+      />
+      <span className="whitespace-nowrap text-[15px] font-semibold text-ink">{country.name}</span>
+    </div>
+  );
+}
 
 export function LandingContent() {
   const [sendCurrency, setSendCurrency] = useState("USD");
@@ -107,12 +158,18 @@ export function LandingContent() {
                           aria-label="Amount you send"
                         />
                         <div className="relative flex h-full w-[126px] items-center border-l border-ink/10 px-3">
-                          <span className="mr-1.5 text-lg leading-none">{selectedSendCurrency.flag}</span>
+                          <img
+                            src={`https://flagcdn.com/${selectedSendCurrency.flagCode}.svg`}
+                            alt={`${selectedSendCurrency.country} flag`}
+                            width="20"
+                            height="15"
+                            className="mr-2 h-[15px] w-5 shrink-0 rounded-[2px] object-cover ring-1 ring-ink/10"
+                          />
                           <select
                             aria-label="Send currency"
                             value={sendCurrency}
                             onChange={(event) => setSendCurrency(event.target.value)}
-                            className="h-full min-w-0 flex-1 appearance-none bg-transparent pr-6 text-lg font-semibold text-ink outline-none"
+                            className="h-full min-w-0 flex-1 appearance-none bg-transparent pr-6 text-sm font-semibold text-ink outline-none"
                           >
                             {sendCurrencies.map((currency) => (
                               <option key={currency.code} value={currency.code}>
@@ -138,12 +195,18 @@ export function LandingContent() {
                           aria-label="Amount they receive"
                         />
                         <div className="relative flex h-full w-[126px] items-center border-l border-ink/10 px-3">
-                          <span className="mr-1.5 text-lg leading-none">{selectedReceiveCurrency.flag}</span>
+                          <img
+                            src={`https://flagcdn.com/${selectedReceiveCurrency.flagCode}.svg`}
+                            alt={`${selectedReceiveCurrency.country} flag`}
+                            width="20"
+                            height="15"
+                            className="mr-2 h-[15px] w-5 shrink-0 rounded-[2px] object-cover ring-1 ring-ink/10"
+                          />
                           <select
                             aria-label="Receive currency"
                             value={receiveCurrency}
                             onChange={(event) => setReceiveCurrency(event.target.value)}
-                            className="h-full min-w-0 flex-1 appearance-none bg-transparent pr-6 text-lg font-semibold text-ink outline-none"
+                            className="h-full min-w-0 flex-1 appearance-none bg-transparent pr-6 text-sm font-semibold text-ink outline-none"
                           >
                             {receiveCurrencies.map((currency) => (
                               <option key={currency.code} value={currency.code}>
@@ -267,61 +330,8 @@ export function LandingContent() {
             </div>
           </section>
 
-          {/* LOGO / payment methods marquee */}
-          <section className="border-y border-ink/[0.06] bg-brand-50/40">
-            <div className="mx-auto max-w-7xl px-5 py-8">
-              <p className="text-center text-sm font-medium text-ink/40">One wallet. Every way to pay and get paid.</p>
-              <div className="mt-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
-                <div className="flex w-max marquee gap-12 text-ink/45 font-semibold">
-                  {/* duplicated for seamless loop */}
-                  <span className="flex items-center gap-2 whitespace-nowrap">🏦 Bank transfers</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">📱 Mobile money</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">💳 Card &amp; wallets</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">📍 Agent pickup</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">🇳🇬 Naira</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">🇰🇪 M-Pesa</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">🇬🇭 Cedi</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">🏦 Bank transfers</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">📱 Mobile money</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">💳 Card &amp; wallets</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">📍 Agent pickup</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">🇳🇬 Naira</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">🇰🇪 M-Pesa</span>
-                  <span className="flex items-center gap-2 whitespace-nowrap">🇬🇭 Cedi</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-              {/* TRUSTED PARTNERS */}
-          <section className="border-y border-ink/[0.06] bg-white">
-            <div className="mx-auto max-w-7xl px-5 pt-10 pb-2">
-              <p className="text-center text-xs font-semibold uppercase tracking-widest text-ink/35">Trusted partners &amp; integrations</p>
-            </div>
-            <div className="overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
-              <div className="flex w-max items-center gap-16 partners-marquee">
-                <img src="/assets/partner5-removebg-preview.png" alt="GIMAC" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner3-removebg-preview.png" alt="Cybersource" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner1.png" alt="VIAMERICAS" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner9.png" alt="mitech" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner2.png" alt="Centiglobe" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner6.png" alt="COMPLY ADVANTAGE" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner4-removebg-preview.png" alt="Thunes" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner7-removebg-preview.png" alt="onfido" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner8.png" alt="Currencycloud" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner5-removebg-preview.png" alt="GIMAC" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner3-removebg-preview.png" alt="Cybersource" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner1.png" alt="VIAMERICAS" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner9.png" alt="mitech" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner2.png" alt="Centiglobe" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner6.png" alt="COMPLY ADVANTAGE" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner4-removebg-preview.png" alt="Thunes" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner7-removebg-preview.png" alt="onfido" className="h-9 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-                <img src="/assets/partner8.png" alt="Currencycloud" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition duration-300"/>
-              </div>
-            </div>
-          </section>
-
+          {/* payment methods marquee */}
+          <PaymentMethodsMarquee />
 
           {/* FEATURES */}
           <section id="features" className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
@@ -424,74 +434,42 @@ export function LandingContent() {
 
           {/* COVERAGE */}
                       <section id="coverage" className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="reveal">
-                <span className="text-sm font-bold uppercase tracking-wider text-brand-600">Global coverage</span>
-                <h2 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">Send across 20+ countries, from one wallet</h2>
-                <p className="mt-4 text-lg text-ink/60">From Vancouver to Lagos, Amsterdam to Nairobi — Daremit connects senders and families across continents with the same speed and transparency.</p>
+            <div className="reveal text-center">
+              <span className="text-sm font-bold uppercase tracking-wider text-brand-600">Global coverage</span>
+              <h2 className="mx-auto mt-3 max-w-5xl text-3xl font-extrabold tracking-tight sm:text-5xl">Send across 20+ countries, from one wallet</h2>
+              <p className="mx-auto mt-4 max-w-4xl text-lg leading-relaxed text-ink/60 sm:text-xl">From Vancouver to Lagos, Amsterdam to Nairobi — Daremit connects senders and families across continents with the same speed and transparency.</p>
 
-                <div className="mt-7 grid grid-cols-3 gap-3 max-w-md">
-                  <div className="rounded-2xl border border-ink/[0.07] p-4">
-                    <p className="text-2xl font-extrabold text-brand-600">20+</p>
-                    <p className="text-sm text-ink/50">Countries</p>
-                  </div>
-                  <div className="rounded-2xl border border-ink/[0.07] p-4">
-                    <p className="text-2xl font-extrabold text-brand-600">3</p>
-                    <p className="text-sm text-ink/50">Continents</p>
-                  </div>
-                  <div className="rounded-2xl border border-ink/[0.07] p-4">
-                    <p className="text-2xl font-extrabold text-brand-600">0.5%</p>
-                    <p className="text-sm text-ink/50">Flat fee</p>
-                  </div>
+              <div className="mx-auto mt-7 grid max-w-2xl grid-cols-3 gap-3 sm:gap-4">
+                <div className="rounded-2xl border border-ink/[0.07] p-4 sm:p-5">
+                  <p className="text-2xl font-extrabold text-brand-600">20+</p>
+                  <p className="text-sm text-ink/50">Countries</p>
                 </div>
-              </div>
-
-              <div className="reveal" style={{ transitionDelay: ".1s" }}>
-                <div className="relative rounded-3xl bg-gradient-to-br from-brand-600 to-brand-900 p-8 sm:p-10 text-white shadow-glow overflow-hidden">
-                  <div className="absolute inset-0 grid-bg opacity-30"></div>
-                  <div className="relative">
-                    <p className="text-white/70 text-sm font-medium">Live transfer corridors</p>
-                    <div className="mt-5 space-y-3">
-                      <div className="flex items-center justify-between rounded-2xl bg-white/10 backdrop-blur px-4 py-3.5">
-                        <span className="flex items-center gap-2.5 font-semibold"><img src="https://flagcdn.com/ca.svg" alt="" width="22" height="16" loading="lazy" className="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Canada <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-accent-400 shrink-0"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg> <img src="https://flagcdn.com/ng.svg" alt="" width="22" height="16" loading="lazy" className="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Nigeria</span>
-                        <span className="text-xs text-accent-400 font-semibold">~4s</span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-2xl bg-white/10 backdrop-blur px-4 py-3.5">
-                        <span className="flex items-center gap-2.5 font-semibold"><img src="https://flagcdn.com/nl.svg" alt="" width="22" height="16" loading="lazy" className="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Netherlands <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-accent-400 shrink-0"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg> <img src="https://flagcdn.com/ke.svg" alt="" width="22" height="16" loading="lazy" className="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Kenya</span>
-                        <span className="text-xs text-accent-400 font-semibold">~6s</span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-2xl bg-white/10 backdrop-blur px-4 py-3.5">
-                        <span className="flex items-center gap-2.5 font-semibold"><img src="https://flagcdn.com/fr.svg" alt="" width="22" height="16" loading="lazy" className="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> France <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-accent-400 shrink-0"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg> <img src="https://flagcdn.com/gh.svg" alt="" width="22" height="16" loading="lazy" className="h-4 w-[22px] shrink-0 rounded-sm object-cover ring-1 ring-white/25"/> Ghana</span>
-                        <span className="text-xs text-accent-400 font-semibold">~5s</span>
-                      </div>
-                    </div>
-                    <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
-                      <span className="text-3xl font-extrabold">$70M+</span>
-                      <span className="text-sm text-white/60">delivered safely<br/>to beneficiaries</span>
-                    </div>
-                  </div>
+                <div className="rounded-2xl border border-ink/[0.07] p-4 sm:p-5">
+                  <p className="text-2xl font-extrabold text-brand-600">3</p>
+                  <p className="text-sm text-ink/50">Continents</p>
+                </div>
+                <div className="rounded-2xl border border-ink/[0.07] p-4 sm:p-5">
+                  <p className="text-2xl font-extrabold text-brand-600">0.5%</p>
+                  <p className="text-sm text-ink/50">Flat fee</p>
                 </div>
               </div>
             </div>
-          </section>
 
-          <section className="bg-brand-50/60 border-y border-ink/[0.06] py-20 lg:py-28">
-            <div className="mx-auto max-w-4xl px-5">
-
-              <div className="reveal text-center">
-                <span className="text-sm font-bold uppercase tracking-wider text-brand-600">Our Coverage</span>
-                <h2 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">One wallet, two directions</h2>
+            <div className="reveal mt-14 rounded-[28px] border border-ink/[0.06] bg-brand-50/60 p-6 sm:p-8 lg:p-10" style={{ transitionDelay: ".1s" }}>
+              <div className="text-center">
+                <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Available transfer routes</h3>
+                <p className="mt-2 text-ink/55">Send from our supported markets to beneficiaries across Africa.</p>
               </div>
 
-              <div className="reveal mt-14" style={{ transitionDelay: ".1s" }}>
+              <div className="mt-9">
 
                 {/* Send from */}
                 <div className="text-center">
                   <p className="text-sm font-medium text-ink/50 mb-5">Send from</p>
                   <div className="flex flex-wrap justify-center gap-3">
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ca.svg" alt="Canada" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Canada</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gb.svg" alt="United Kingdom" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">United Kingdom</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/eu.svg" alt="Europe" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Europe</span></div>
+                    {sendFromCountries.map((country) => (
+                      <CountryChip key={country.name} country={country} />
+                    ))}
                   </div>
                 </div>
 
@@ -508,31 +486,9 @@ export function LandingContent() {
                 <div className="text-center">
                   <p className="text-sm font-medium text-ink/50 mb-5">Send to</p>
                   <div className="flex flex-wrap justify-center gap-3">
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ng.svg" alt="Nigeria" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Nigeria</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gh.svg" alt="Ghana" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Ghana</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/sn.svg" alt="Senegal" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Senegal</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ke.svg" alt="Kenya" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Kenya</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ug.svg" alt="Uganda" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Uganda</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/tz.svg" alt="Tanzania" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Tanzania</span></div>
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/rw.svg" alt="Rwanda" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Rwanda</span></div>
-                    <div id="cov-more" style={{ display: "none" }} className="flex flex-wrap justify-center gap-3 w-full">
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/bj.svg" alt="Benin" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Benin</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/bf.svg" alt="Burkina Faso" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Burkina Faso</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/cm.svg" alt="Cameroon" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Cameroon</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/td.svg" alt="Chad" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Chad</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ci.svg" alt="Ivory Coast" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Ivory Coast</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gq.svg" alt="Equatorial Guinea" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Equatorial Guinea</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/ga.svg" alt="Gabon" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Gabon</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gn.svg" alt="Guinea" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Guinea</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/gw.svg" alt="Guinea-Bissau" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Guinea-Bissau</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/cg.svg" alt="Republic of Congo" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Republic of Congo</span></div>
-                      <div className="inline-flex items-center gap-2.5 rounded-2xl border border-ink/[0.08] bg-white px-4 py-2.5 shadow-sm hover:border-brand-200 hover:shadow-card transition"><img src="https://flagcdn.com/tg.svg" alt="Togo" width="24" height="18" loading="lazy" className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"/><span className="font-semibold text-[15px] text-ink whitespace-nowrap">Togo</span></div>
-                    </div>
-                    <button id="cov-btn" onClick={(event) => {
-                      const more = document.getElementById("cov-more");
-                      if (more) more.style.display = "flex";
-                      event.currentTarget.style.display = "none";
-                    }} className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 text-white font-semibold text-sm px-5 py-2.5 hover:bg-brand-700 transition shadow-glow">+11 more</button>
+                    {sendToCountries.map((country) => (
+                      <CountryChip key={country.name} country={country} />
+                    ))}
                   </div>
                 </div>
 
@@ -585,6 +541,14 @@ export function LandingContent() {
             </div>
           </section>
 
+          {/* TRUSTED PARTNERS */}
+          <section className="border-y border-ink/[0.06] bg-white">
+            <div className="mx-auto max-w-7xl px-5 pt-10 pb-2">
+              <p className="text-center text-xs font-semibold uppercase tracking-widest text-ink/35">Trusted partners &amp; integrations</p>
+            </div>
+            <PartnerLogoSlider />
+          </section>
+
           {/* FAQ */}
           <section id="faq" className="mx-auto max-w-3xl px-5 py-20 lg:py-28">
             <div className="reveal text-center">
@@ -602,8 +566,11 @@ export function LandingContent() {
             </div>
           </section>
 
+          {/* APP DOWNLOAD */}
+          <AppDownloadSection />
+
           {/* CTA */}
-          <section id="cta" className="mx-auto max-w-7xl px-5 pb-24">
+          <section id="cta" className="mx-auto max-w-7xl px-5 pb-24 pt-16 lg:pt-20">
             <div className="reveal relative overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-700 via-brand-600 to-brand-800 px-7 py-14 sm:px-16 sm:py-20 text-center text-white shadow-glow">
               <div className="absolute inset-0 grid-bg opacity-25"></div>
               <div className="absolute -top-20 -right-10 h-72 w-72 rounded-full bg-accent-500/30 blur-3xl"></div>
@@ -623,6 +590,7 @@ export function LandingContent() {
               </div>
             </div>
           </section>
+
         </main>
     </>
   );

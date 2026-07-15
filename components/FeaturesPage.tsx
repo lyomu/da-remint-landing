@@ -27,7 +27,7 @@ const coreFeatures = [
     eyebrow: "Reach",
     description:
       "Recipients can receive funds through the method that works best in their country and daily routine.",
-    points: ["Bank transfer", "Mobile money", "Digital wallet and agent pickup options"]
+    points: ["Bank transfer", "Mobile money", "Agent pickup options"]
   },
   {
     title: "Better repeat sending",
@@ -59,7 +59,7 @@ const securityItems = [
   "Delivery records keep senders informed after every transfer."
 ];
 
-const payoutModes = ["Bank account", "Mobile money", "Digital wallet", "Agent pickup"];
+const payoutModes = ["Bank account", "Mobile money", "Agent pickup"];
 
 function CheckIcon() {
   return (
@@ -149,7 +149,7 @@ export function FeaturesPage() {
               <p className="mt-1 text-sm text-white/55">supported countries</p>
             </div>
             <div className="p-5">
-              <p className="text-3xl font-extrabold">4</p>
+              <p className="text-3xl font-extrabold">3</p>
               <p className="mt-1 text-sm text-white/55">common payout methods</p>
             </div>
             <div className="p-5">
@@ -244,7 +244,7 @@ export function FeaturesPage() {
               Different countries depend on different payment habits. Daremit keeps the payout experience adaptable while the sender manages everything from one wallet.
             </p>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {payoutModes.map((mode, index) => (
               <div key={mode} className="reveal rounded-3xl border border-ink/[0.07] bg-brand-50/55 p-6 text-center transition hover:bg-white hover:shadow-card" style={{ transitionDelay: `${index * 0.05}s` }}>
                 <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-600 shadow-sm">
