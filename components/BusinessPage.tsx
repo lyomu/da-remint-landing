@@ -1,5 +1,8 @@
-import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { CheckIcon } from "@/components/icons/CheckIcon";
+import { BenefitStrip } from "@/components/marketing/BenefitStrip";
+import { MarketingHero } from "@/components/marketing/MarketingHero";
+import { SectionIntro } from "@/components/marketing/SectionIntro";
+import { SplitCta } from "@/components/marketing/SplitCta";
 import { PartnerStrip } from "@/components/PartnerStrip";
 
 const businessCards = [
@@ -117,51 +120,17 @@ function NumberedCard({
 export function BusinessPage() {
   return (
     <main>
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 grid-bg pointer-events-none" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1fr_.95fr] lg:items-center lg:pb-28 lg:pt-24">
-          <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-brand-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-accent-500" />
-              Business network
-            </span>
-            <h1 className="mt-7 max-w-4xl text-[44px] font-extrabold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-              For
-              <span className="block gradient-text animate-shimmer">Businesses</span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/62">
-              Partner with Daremit as a Cash Pickup Point or Authorized Agent to offer remittance services, increase foot traffic, and earn commissions. Expand your business by providing secure cash payouts and handling transactions in your community.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="/contact" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-7 py-4 font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-                Become a partner
-                <ArrowIcon />
-              </a>
-              <a href="#agents" className="inline-flex items-center justify-center rounded-2xl border border-ink/10 bg-white px-7 py-4 font-semibold text-ink transition hover:border-brand-200 hover:bg-brand-50/50">
-                Explore agent model
-              </a>
-            </div>
-          </div>
-          <div className="reveal" style={{ transitionDelay: ".1s" }}>
-            <PartnerConsole />
-          </div>
-        </div>
-      </section>
+      <MarketingHero
+        eyebrow="Business network"
+        title={<>For<span className="block gradient-text animate-shimmer">Businesses</span></>}
+        description="Partner with Daremit as a Cash Pickup Point or Authorized Agent to offer remittance services, increase foot traffic, and earn commissions. Expand your business by providing secure cash payouts and handling transactions in your community."
+        primaryAction={{ href: "/contact", label: "Become a partner" }}
+        secondaryAction={{ href: "#agents", label: "Explore agent model" }}
+        visual={<PartnerConsole />}
+        gridClassName="lg:grid-cols-[1fr_.95fr]"
+      />
 
-      <section className="border-y border-ink/[0.06] bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 lg:py-20">
-          <div className="grid gap-4 md:grid-cols-4">
-            {partnerBenefits.map((benefit, index) => (
-              <div key={benefit} className="reveal flex items-center gap-3 rounded-2xl border border-ink/[0.07] bg-brand-50/45 px-5 py-4" style={{ transitionDelay: `${index * 0.04}s` }}>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand-600 shadow-sm">
-                  <CheckIcon />
-                </span>
-                <span className="font-semibold text-ink/72">{benefit}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BenefitStrip items={partnerBenefits} />
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-[.92fr_1.08fr] lg:items-center lg:py-28">
         <div className="reveal rounded-[32px] bg-ink p-7 text-white shadow-card">
@@ -193,13 +162,11 @@ export function BusinessPage() {
 
       <section className="border-y border-ink/[0.06] bg-brand-50/45">
         <div className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-          <div className="reveal mx-auto max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-wider text-brand-600">For businesses</span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">A practical way to grow service revenue</h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink/60">
-              Daremit helps local businesses add secure remittance services without turning their operations upside down.
-            </p>
-          </div>
+          <SectionIntro
+            eyebrow="For businesses"
+            title="A practical way to grow service revenue"
+            description="Daremit helps local businesses add secure remittance services without turning their operations upside down."
+          />
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {businessCards.map((card, index) => (
               <NumberedCard key={card.title} {...card} delay={`${index * 0.06}s`} />
@@ -209,13 +176,11 @@ export function BusinessPage() {
       </section>
 
       <section id="agents" className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-        <div className="reveal mx-auto max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-wider text-brand-600">For agents</span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">Serve your community and earn more</h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink/60">
-            Become a Daremit Authorized Agent and provide secure remittance services in your community. Handle cash payouts and customer transactions while earning commissions on every transfer.
-          </p>
-        </div>
+        <SectionIntro
+          eyebrow="For agents"
+          title="Serve your community and earn more"
+          description="Become a Daremit Authorized Agent and provide secure remittance services in your community. Handle cash payouts and customer transactions while earning commissions on every transfer."
+        />
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {agentCards.map((card, index) => (
             <NumberedCard key={card.title} {...card} delay={`${index * 0.06}s`} />
@@ -223,23 +188,13 @@ export function BusinessPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 lg:pb-28">
-        <div className="reveal overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-700 via-brand-600 to-brand-800 px-7 py-14 text-white shadow-glow sm:px-12 lg:px-16">
-          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-brand-100">Grow with Daremit</span>
-              <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl">Add trusted remittance services to your business.</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/72">
-                Talk to us about becoming a Cash Pickup Point or Authorized Agent in your community.
-              </p>
-            </div>
-            <a href="/contact" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 font-semibold text-brand-700 transition-all hover:-translate-y-0.5 hover:bg-brand-50">
-              Contact us
-              <ArrowIcon />
-            </a>
-          </div>
-        </div>
-      </section>
+      <SplitCta
+        eyebrow="Grow with Daremit"
+        title="Add trusted remittance services to your business."
+        description="Talk to us about becoming a Cash Pickup Point or Authorized Agent in your community."
+        action={{ href: "/contact", label: "Contact us" }}
+        variant="brand"
+      />
 
       <PartnerStrip eyebrow="Partnered with trusted providers" compact />
     </main>

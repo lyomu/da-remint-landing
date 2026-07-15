@@ -1,3 +1,5 @@
+import { AppleIcon, GooglePlayIcon } from "@/components/icons/StoreIcons";
+
 export function AppDownloadSection() {
   return (
     <section className="border-y border-ink/[0.06] bg-brand-50/50">
@@ -6,9 +8,7 @@ export function AppDownloadSection() {
           <div className="reveal">
             <div className="flex flex-wrap items-center gap-5 text-sm">
               <span className="inline-flex items-center gap-2 font-semibold">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M16.5 1.5c.1 1-.3 2-1 2.8-.7.8-1.8 1.4-2.8 1.3-.1-1 .4-2 1-2.7.7-.8 1.9-1.4 2.8-1.4zM19 17.4c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-2.9C-.5 16.4-.8 11 1.4 8.3c1-1.3 2.6-2.1 4.1-2.1 1.5 0 2.5.9 3.8.9 1.2 0 2-.9 3.8-.9 1.3 0 2.7.7 3.7 1.9-3.3 1.8-2.7 6.5.4 7.7z" />
-                </svg>
+                <AppleIcon size={18} />
                 <span>
                   <strong>4.8★</strong> <span className="text-ink/50">App Store</span>
                 </span>
@@ -43,9 +43,7 @@ export function AppDownloadSection() {
               </div>
               <div className="flex flex-col gap-3">
                 <a href="#" className="inline-flex items-center gap-2.5 rounded-xl bg-ink px-5 py-3 font-semibold text-white transition hover:bg-ink/90">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M16.5 1.5c.1 1-.3 2-1 2.8-.7.8-1.8 1.4-2.8 1.3-.1-1 .4-2 1-2.7.7-.8 1.9-1.4 2.8-1.4zM19 17.4c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-2.9C-.5 16.4-.8 11 1.4 8.3c1-1.3 2.6-2.1 4.1-2.1 1.5 0 2.5.9 3.8.9 1.2 0 2-.9 3.8-.9 1.3 0 2.7.7 3.7 1.9-3.3 1.8-2.7 6.5.4 7.7z" />
-                  </svg>
+                  <AppleIcon />
                   <span className="text-left leading-tight">
                     <span className="block text-[10px] font-medium text-white/60">Download on the</span>
                     App Store
@@ -91,17 +89,6 @@ export function AppDownloadSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function GooglePlayIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M3 2.5v19l11-9.5L3 2.5z" fill="#ff9e3a" />
-      <path d="M14 12L3 21.5l13-7.3L14 12z" fill="#0092ff" />
-      <path d="M14 12l3-2.2L4.7 2.6 14 12z" fill="#33adff" />
-      <path d="M17 9.8L20.6 12c.9.5.9 1.5 0 2L17 14.2 14 12l3-2.2z" fill="#0075d4" />
-    </svg>
   );
 }
 

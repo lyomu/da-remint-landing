@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { FeaturesPage } from "@/components/FeaturesPage";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "Features - Daremit",
@@ -13,12 +10,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <AnnouncementBar />
-      <SiteHeader />
+    <SiteShell showAnnouncement>
       <FeaturesPage />
-      <SiteFooter />
-      <ScrollReveal />
-    </>
+    </SiteShell>
   );
 }

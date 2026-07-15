@@ -1,3 +1,5 @@
+import { CountryFlag } from "@/components/CountryFlag";
+
 type PaymentMethod = {
   label: string;
   icon?: "bank" | "mobile" | "card" | "pickup";
@@ -24,14 +26,7 @@ export function PaymentMethodsMarquee() {
             {[...paymentMethods, ...paymentMethods].map((method, index) => (
               <span key={`${method.label}-${index}`} className="flex items-center gap-2.5 whitespace-nowrap">
                 {method.flag ? (
-                  <img
-                    src={method.flag}
-                    alt=""
-                    width="24"
-                    height="18"
-                    className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-ink/10"
-                    loading="lazy"
-                  />
+                  <CountryFlag src={method.flag} />
                 ) : (
                   <PaymentIcon type={method.icon!} />
                 )}

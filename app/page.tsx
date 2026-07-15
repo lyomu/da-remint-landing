@@ -1,17 +1,10 @@
-import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { LandingContent } from "@/components/LandingContent";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteShell } from "@/components/SiteShell";
 
 export default function Home() {
   return (
-    <>
-      <AnnouncementBar />
-      <SiteHeader />
+    <SiteShell showAnnouncement>
       <LandingContent />
-      <SiteFooter />
-      <ScrollReveal />
-    </>
+    </SiteShell>
   );
 }

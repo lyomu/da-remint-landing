@@ -1,5 +1,8 @@
-import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { CheckIcon } from "@/components/icons/CheckIcon";
+import { BenefitStrip } from "@/components/marketing/BenefitStrip";
+import { MarketingHero } from "@/components/marketing/MarketingHero";
+import { SectionIntro } from "@/components/marketing/SectionIntro";
+import { SplitCta } from "@/components/marketing/SplitCta";
 import { PartnerStrip } from "@/components/PartnerStrip";
 
 const whatWeDo = [
@@ -139,50 +142,18 @@ function WorldMapPanel() {
 export function CompanyPage() {
   return (
     <main>
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 grid-bg pointer-events-none" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:pb-28 lg:pt-24">
-          <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-brand-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-accent-500" />
-              About Daremit
-            </span>
-            <h1 className="mt-7 max-w-4xl whitespace-nowrap text-[44px] font-extrabold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-              Who We <span className="gradient-text animate-shimmer">Are</span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/62">
-              Discover the story behind Daremit. We are a dedicated team of professionals passionate about simplifying global money transfers and making a difference in financial technology.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#mission" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-7 py-4 font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-                Explore our mission
-                <ArrowIcon />
-              </a>
-              <a href="/contact" className="inline-flex items-center justify-center rounded-2xl border border-ink/10 bg-white px-7 py-4 font-semibold text-ink transition hover:border-brand-200 hover:bg-brand-50/50">
-                Talk to us
-              </a>
-            </div>
-          </div>
-          <div className="reveal" style={{ transitionDelay: ".1s" }}>
-            <CompanyVisual />
-          </div>
-        </div>
-      </section>
+      <MarketingHero
+        eyebrow="About Daremit"
+        title={<>Who We <span className="gradient-text animate-shimmer">Are</span></>}
+        description="Discover the story behind Daremit. We are a dedicated team of professionals passionate about simplifying global money transfers and making a difference in financial technology."
+        primaryAction={{ href: "#mission", label: "Explore our mission" }}
+        secondaryAction={{ href: "/contact", label: "Talk to us" }}
+        visual={<CompanyVisual />}
+        gridClassName="lg:grid-cols-[1.05fr_.95fr]"
+        headingClassName="whitespace-nowrap"
+      />
 
-      <section className="border-y border-ink/[0.06] bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 lg:py-20">
-          <div className="grid gap-4 md:grid-cols-4">
-            {values.map((value, index) => (
-              <div key={value} className="reveal flex items-center gap-3 rounded-2xl border border-ink/[0.07] bg-brand-50/45 px-5 py-4" style={{ transitionDelay: `${index * 0.04}s` }}>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand-600 shadow-sm">
-                  <CheckIcon />
-                </span>
-                <span className="font-semibold text-ink/72">{value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BenefitStrip items={values} />
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-[.92fr_1.08fr] lg:items-center lg:py-28">
         <div className="reveal overflow-hidden rounded-[32px] bg-brand-50 p-7 shadow-sm">
@@ -216,10 +187,7 @@ export function CompanyPage() {
 
       <section className="border-y border-ink/[0.06] bg-brand-50/45">
         <div className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-          <div className="reveal mx-auto max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-wider text-brand-600">What we do</span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">Moving money with clarity, reach, and care</h2>
-          </div>
+          <SectionIntro eyebrow="What we do" title="Moving money with clarity, reach, and care" />
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {whatWeDo.map((item, index) => (
               <article key={item.title} className="reveal rounded-[30px] border border-ink/[0.07] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-card" style={{ transitionDelay: `${index * 0.05}s` }}>
@@ -235,10 +203,7 @@ export function CompanyPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-        <div className="reveal mx-auto max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-wider text-brand-600">Why choose Daremit</span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">A practical platform with extra support around it</h2>
-        </div>
+        <SectionIntro eyebrow="Why choose Daremit" title="A practical platform with extra support around it" />
         <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_.8fr_1fr]">
           <div className="space-y-5">
             <h3 className="text-xl font-extrabold text-ink">Unique Selling Points</h3>
@@ -276,23 +241,12 @@ export function CompanyPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 lg:pb-28">
-        <div className="reveal overflow-hidden rounded-[32px] bg-ink px-7 py-14 text-white shadow-card sm:px-12 lg:px-16">
-          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-accent-400">Building connections</span>
-              <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl">Supporting daily life and business growth.</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/62">
-                Sending money is about more than transferring funds. It is about supporting the people, businesses, and responsibilities that matter most.
-              </p>
-            </div>
-            <a href="/contact" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-7 py-4 font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-              Contact us
-              <ArrowIcon />
-            </a>
-          </div>
-        </div>
-      </section>
+      <SplitCta
+        eyebrow="Building connections"
+        title="Supporting daily life and business growth."
+        description="Sending money is about more than transferring funds. It is about supporting the people, businesses, and responsibilities that matter most."
+        action={{ href: "/contact", label: "Contact us" }}
+      />
 
       <PartnerStrip eyebrow="Trusted company network" compact />
     </main>

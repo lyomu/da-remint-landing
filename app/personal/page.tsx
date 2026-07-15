@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { PersonalPage } from "@/components/PersonalPage";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "Personal Transfers - Daremit",
@@ -12,11 +10,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <SiteHeader />
+    <SiteShell>
       <PersonalPage />
-      <SiteFooter />
-      <ScrollReveal />
-    </>
+    </SiteShell>
   );
 }

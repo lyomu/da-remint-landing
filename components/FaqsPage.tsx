@@ -1,5 +1,5 @@
+import { ActionLink } from "@/components/ActionLink";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { PartnerStrip } from "@/components/PartnerStrip";
 
 export function FaqsPage() {
@@ -40,10 +40,7 @@ export function FaqsPage() {
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/65">
               Join customers who trust Daremit for fast, secure, and affordable transfers to family, friends, and businesses.
             </p>
-            <a href="/#cta" className="mt-9 inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-7 py-4 font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-              Start your transfer now
-              <ArrowIcon />
-            </a>
+            <ActionLink href="/#cta" className="mt-9" showArrow>Start your transfer now</ActionLink>
           </div>
         </div>
       </section>

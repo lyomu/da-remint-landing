@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { LandingContent } from "@/components/LandingContent";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "Daremit - Open Sans Preview",
@@ -12,12 +9,8 @@ export const metadata: Metadata = {
 
 export default function OpenSansHome() {
   return (
-    <div className="font-open-sans">
-      <AnnouncementBar />
-      <SiteHeader />
+    <SiteShell showAnnouncement className="font-open-sans">
       <LandingContent />
-      <SiteFooter />
-      <ScrollReveal />
-    </div>
+    </SiteShell>
   );
 }

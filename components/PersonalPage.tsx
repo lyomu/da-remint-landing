@@ -1,5 +1,9 @@
 import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { CheckIcon } from "@/components/icons/CheckIcon";
+import { BenefitStrip } from "@/components/marketing/BenefitStrip";
+import { MarketingHero } from "@/components/marketing/MarketingHero";
+import { SectionIntro } from "@/components/marketing/SectionIntro";
+import { SplitCta } from "@/components/marketing/SplitCta";
 import { PartnerStrip } from "@/components/PartnerStrip";
 
 const personalUses = [
@@ -94,51 +98,17 @@ function TransferPreview() {
 export function PersonalPage() {
   return (
     <main>
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 grid-bg pointer-events-none" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:pb-28 lg:pt-24">
-          <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-brand-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-accent-500" />
-              Personal remittances
-            </span>
-            <h1 className="mt-7 max-w-4xl text-[44px] font-extrabold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-              Solutions to
-              <span className="block gradient-text animate-shimmer">Individuals</span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/62">
-              Daremit is designed for individuals who need a simple, secure way to send money internationally. Whether you&apos;re supporting loved ones, paying for services, or handling personal transactions, we offer fast transfers, competitive rates, and an easy-to-use interface to make the process hassle-free.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="/#cta" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-7 py-4 font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-                Start your transfer
-                <ArrowIcon />
-              </a>
-              <a href="#how-it-works" className="inline-flex items-center justify-center rounded-2xl border border-ink/10 bg-white px-7 py-4 font-semibold text-ink transition hover:border-brand-200 hover:bg-brand-50/50">
-                See how it works
-              </a>
-            </div>
-          </div>
-          <div className="reveal" style={{ transitionDelay: ".1s" }}>
-            <TransferPreview />
-          </div>
-        </div>
-      </section>
+      <MarketingHero
+        eyebrow="Personal remittances"
+        title={<>Solutions to<span className="block gradient-text animate-shimmer">Individuals</span></>}
+        description={<>Daremit is designed for individuals who need a simple, secure way to send money internationally. Whether you&apos;re supporting loved ones, paying for services, or handling personal transactions, we offer fast transfers, competitive rates, and an easy-to-use interface to make the process hassle-free.</>}
+        primaryAction={{ href: "/#cta", label: "Start your transfer" }}
+        secondaryAction={{ href: "#how-it-works", label: "See how it works" }}
+        visual={<TransferPreview />}
+        gridClassName="lg:grid-cols-[1.08fr_.92fr]"
+      />
 
-      <section className="border-y border-ink/[0.06] bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 lg:py-20">
-          <div className="grid gap-4 md:grid-cols-4">
-            {trustPoints.map((point, index) => (
-              <div key={point} className="reveal flex items-center gap-3 rounded-2xl border border-ink/[0.07] bg-brand-50/45 px-5 py-4" style={{ transitionDelay: `${index * 0.04}s` }}>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand-600 shadow-sm">
-                  <CheckIcon />
-                </span>
-                <span className="font-semibold text-ink/72">{point}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BenefitStrip items={trustPoints} />
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-[.95fr_1.05fr] lg:items-center lg:py-28">
         <div className="reveal overflow-hidden rounded-[32px] bg-brand-50 shadow-sm">
@@ -183,13 +153,11 @@ export function PersonalPage() {
 
       <section className="border-y border-ink/[0.06] bg-brand-50/45">
         <div className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-          <div className="reveal mx-auto max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-wider text-brand-600">Common uses</span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">For the real reasons people send money</h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink/60">
-              Personal transfers are often practical, emotional, and time-sensitive. Daremit keeps the experience clear from the first amount entered to final delivery.
-            </p>
-          </div>
+          <SectionIntro
+            eyebrow="Common uses"
+            title="For the real reasons people send money"
+            description="Personal transfers are often practical, emotional, and time-sensitive. Daremit keeps the experience clear from the first amount entered to final delivery."
+          />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {personalUses.map((item, index) => (
               <article key={item.title} className="reveal rounded-[28px] border border-ink/[0.07] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-card" style={{ transitionDelay: `${index * 0.05}s` }}>
@@ -203,13 +171,11 @@ export function PersonalPage() {
       </section>
 
       <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-        <div className="reveal mx-auto max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-wider text-brand-600">How it works</span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">Send in three clear steps</h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink/60">
-            Sending money with Daremit is fast, simple, and secure. Our platform streamlines the process to make international transfers easy for you. Discover how our service works in just a few steps!
-          </p>
-        </div>
+        <SectionIntro
+          eyebrow="How it works"
+          title="Send in three clear steps"
+          description="Sending money with Daremit is fast, simple, and secure. Our platform streamlines the process to make international transfers easy for you. Discover how our service works in just a few steps!"
+        />
 
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
           {steps.map((step, index) => (
@@ -225,23 +191,12 @@ export function PersonalPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 lg:pb-28">
-        <div className="reveal overflow-hidden rounded-[32px] bg-ink px-7 py-14 text-white shadow-card sm:px-12 lg:px-16">
-          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-accent-400">Ready when you are</span>
-              <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl">Support the people who matter, from one secure wallet.</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/62">
-                Create your account, add your recipient, review the cost, and send with confidence.
-              </p>
-            </div>
-            <a href="/#cta" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-7 py-4 font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-              Get started
-              <ArrowIcon />
-            </a>
-          </div>
-        </div>
-      </section>
+      <SplitCta
+        eyebrow="Ready when you are"
+        title="Support the people who matter, from one secure wallet."
+        description="Create your account, add your recipient, review the cost, and send with confidence."
+        action={{ href: "/#cta", label: "Get started" }}
+      />
 
       <PartnerStrip eyebrow="Trusted by global payment partners" compact />
     </main>

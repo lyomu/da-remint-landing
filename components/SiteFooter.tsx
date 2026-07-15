@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { legalLinks } from "@/lib/site-config";
+
 export function SiteFooter() {
   return (
     <>
@@ -5,9 +8,9 @@ export function SiteFooter() {
           <div className="mx-auto max-w-7xl px-5 py-16">
             <div className="grid gap-10 lg:grid-cols-5">
               <div className="lg:col-span-2">
-                <a href="/" className="flex items-center gap-2.5">
+                <Link href="/" className="flex items-center gap-2.5">
                   <img src="/assets/daremit-logo.png" alt="DAREMIT" className="h-9 w-auto" loading="eager"/>
-                </a>
+                </Link>
                 <p className="mt-4 max-w-sm text-white/62">Reliable, secure, cross-border payments. Send and receive money across 20+ countries from one secure wallet.</p>
                 <div className="mt-6 space-y-1 text-sm text-white/58">
                   <p>410 West Georgia Street, Vancouver, Canada</p>
@@ -22,27 +25,27 @@ export function SiteFooter() {
                   <li><a href="#" className="hover:text-brand-300">Products</a></li>
                   <li><a href="#" className="hover:text-brand-300">Careers</a></li>
                   <li><a href="#" className="hover:text-brand-300">Blog</a></li>
-                  <li><a href="/contact" className="hover:text-brand-300">Talk to us</a></li>
+                  <li><Link href="/contact" className="hover:text-brand-300">Talk to us</Link></li>
                 </ul>
               </div>
 
               <div>
                 <h4 className="font-semibold text-sm">Product</h4>
                 <ul className="mt-4 space-y-2.5 text-sm text-white/58">
-                  <li><a href="/personal" className="hover:text-brand-300">Personal</a></li>
-                  <li><a href="/business" className="hover:text-brand-300">Business</a></li>
-                  <li><a href="/features" className="hover:text-brand-300">Features</a></li>
-                  <li><a href="/company" className="hover:text-brand-300">Company</a></li>
-                  <li><a href="/faqs" className="hover:text-brand-300">FAQs</a></li>
+                  <li><Link href="/personal" className="hover:text-brand-300">Personal</Link></li>
+                  <li><Link href="/business" className="hover:text-brand-300">Business</Link></li>
+                  <li><Link href="/features" className="hover:text-brand-300">Features</Link></li>
+                  <li><Link href="/company" className="hover:text-brand-300">Company</Link></li>
+                  <li><Link href="/faqs" className="hover:text-brand-300">FAQs</Link></li>
                 </ul>
               </div>
 
               <div>
                 <h4 className="font-semibold text-sm">Legal</h4>
                 <ul className="mt-4 space-y-2.5 text-sm text-white/58">
-                  <li><a href="https://dadanada.ca/privacy-policy" className="hover:text-brand-300">Privacy Policy</a></li>
-                  <li><a href="https://dadanada.ca/terms-and-conditions" className="hover:text-brand-300">Terms &amp; Conditions</a></li>
-                  <li><a href="https://dadanada.ca/cookie-policy" className="hover:text-brand-300">Cookie Policy</a></li>
+                  <li><a href={legalLinks.privacy} className="hover:text-brand-300">Privacy Policy</a></li>
+                  <li><a href={legalLinks.terms} className="hover:text-brand-300">Terms &amp; Conditions</a></li>
+                  <li><a href={legalLinks.cookies} className="hover:text-brand-300">Cookie Policy</a></li>
                   <li><a href="#" className="hover:text-brand-300">Disclaimer</a></li>
                 </ul>
               </div>

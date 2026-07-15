@@ -1,4 +1,6 @@
-import { ArrowIcon } from "@/components/icons/ArrowIcon";
+import { ActionLink } from "@/components/ActionLink";
+import { CheckIcon } from "@/components/icons/CheckIcon";
+import { SectionIntro } from "@/components/marketing/SectionIntro";
 
 const coreFeatures = [
   {
@@ -61,14 +63,6 @@ const securityItems = [
 
 const payoutModes = ["Bank account", "Mobile money", "Agent pickup"];
 
-function CheckIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function FeatureGlyph({ label }: { label: string }) {
   return (
     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-600 text-sm font-extrabold text-white shadow-glow">
@@ -99,13 +93,8 @@ export function FeaturesPage() {
                 Daremit combines speed, transparent pricing, flexible payout options, and protective wallet controls into one simple cross-border transfer experience.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="/#cta" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-7 py-4 font-semibold text-white shadow-glow transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-                  Start your transfer
-                  <ArrowIcon />
-                </a>
-                <a href="#feature-grid" className="inline-flex items-center justify-center rounded-2xl border border-ink/10 bg-white px-7 py-4 font-semibold text-ink transition hover:border-brand-200 hover:bg-brand-50/50">
-                  Explore features
-                </a>
+                <ActionLink href="/#cta" showArrow>Start your transfer</ActionLink>
+                <ActionLink href="#feature-grid" variant="secondary">Explore features</ActionLink>
               </div>
             </div>
 
@@ -161,13 +150,13 @@ export function FeaturesPage() {
       </section>
 
       <section id="feature-grid" className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-        <div className="reveal mx-auto max-w-2xl text-center">
-          <span className="text-sm font-bold uppercase tracking-wider text-brand-600">Core features</span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Designed around the real transfer journey</h2>
-          <p className="mt-4 text-lg text-ink/60">
-            From setup to delivery confirmation, each part of Daremit is built to make global payments simpler to trust and easier to repeat.
-          </p>
-        </div>
+        <SectionIntro
+          eyebrow="Core features"
+          title="Designed around the real transfer journey"
+          description="From setup to delivery confirmation, each part of Daremit is built to make global payments simpler to trust and easier to repeat."
+          maxWidth="2xl"
+          descriptionClassName=""
+        />
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {coreFeatures.map((feature, index) => (
@@ -237,13 +226,13 @@ export function FeaturesPage() {
 
       <section className="border-y border-ink/[0.06] bg-white">
         <div className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-          <div className="reveal mx-auto max-w-2xl text-center">
-            <span className="text-sm font-bold uppercase tracking-wider text-brand-600">Payout flexibility</span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Recipients get money where it is useful</h2>
-            <p className="mt-4 text-lg text-ink/60">
-              Different countries depend on different payment habits. Daremit keeps the payout experience adaptable while the sender manages everything from one wallet.
-            </p>
-          </div>
+          <SectionIntro
+            eyebrow="Payout flexibility"
+            title="Recipients get money where it is useful"
+            description="Different countries depend on different payment habits. Daremit keeps the payout experience adaptable while the sender manages everything from one wallet."
+            maxWidth="2xl"
+            descriptionClassName=""
+          />
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {payoutModes.map((mode, index) => (
               <div key={mode} className="reveal rounded-3xl border border-ink/[0.07] bg-brand-50/55 p-6 text-center transition hover:bg-white hover:shadow-card" style={{ transitionDelay: `${index * 0.05}s` }}>
@@ -267,13 +256,8 @@ export function FeaturesPage() {
               Use Daremit to send, track, and support people across borders from one secure wallet.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/#cta" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 font-semibold text-brand-700 transition-all hover:-translate-y-0.5 hover:bg-brand-50">
-                Get started free
-                <ArrowIcon />
-              </a>
-              <a href="/faqs" className="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-7 py-4 font-semibold backdrop-blur transition hover:bg-white/20">
-                Read FAQs
-              </a>
+              <ActionLink href="/#cta" variant="light" showArrow>Get started free</ActionLink>
+              <ActionLink href="/faqs" variant="glass">Read FAQs</ActionLink>
             </div>
           </div>
         </div>

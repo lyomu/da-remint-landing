@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { BusinessPage } from "@/components/BusinessPage";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "Business Partners - Daremit",
@@ -12,11 +10,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <SiteHeader />
+    <SiteShell>
       <BusinessPage />
-      <SiteFooter />
-      <ScrollReveal />
-    </>
+    </SiteShell>
   );
 }
